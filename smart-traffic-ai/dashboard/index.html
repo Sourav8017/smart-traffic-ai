@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Traffic AI — Dashboard</title>
+    <meta name="description" content="Real-time AI-powered traffic management dashboard with vehicle detection, emergency vehicle priority, and accident detection.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header id="main-header">
+        <div class="header-left">
+            <div class="logo">
+                <span class="logo-icon">🚦</span>
+                <h1>Smart Traffic AI</h1>
+            </div>
+            <span class="badge" id="system-mode-badge">INITIALIZING</span>
+        </div>
+        <div class="header-right">
+            <div class="status-indicator" id="connection-status">
+                <span class="pulse-dot"></span>
+                <span>Live</span>
+            </div>
+            <span class="timestamp" id="last-update">--:--:--</span>
+        </div>
+    </header>
+
+    <!-- Alert Banner -->
+    <div class="alert-banner" id="alert-banner" style="display: none;">
+        <div class="alert-content">
+            <span class="alert-icon">⚠️</span>
+            <span class="alert-text" id="alert-text">Alert message</span>
+            <button class="alert-dismiss" id="alert-dismiss">✕</button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Grid -->
+    <main class="dashboard-grid">
+        <!-- Intersection Visualization -->
+        <section class="card intersection-card" id="intersection-section">
+            <div class="card-header">
+                <h2>Intersection View</h2>
+                <span class="card-badge" id="total-vehicles-badge">0 vehicles</span>
+            </div>
+            <div class="intersection-container" id="intersection">
+                <!-- North Road -->
+                <div class="road road-vertical road-north">
+                    <div class="lane-label">NORTH</div>
+                    <div class="vehicle-count" id="count-north">0</div>
+                </div>
+                <!-- South Road -->
+                <div class="road road-vertical road-south">
+                    <div class="lane-label">SOUTH</div>
+                    <div class="vehicle-count" id="count-south">0</div>
+                </div>
+                <!-- East Road -->
+                <div class="road road-horizontal road-east">
+                    <div class="lane-label">EAST</div>
+                    <div class="vehicle-count" id="count-east">0</div>
+                </div>
+                <!-- West Road -->
+                <div class="road road-horizontal road-west">
+                    <div class="lane-label">WEST</div>
+                    <div class="vehicle-count" id="count-west">0</div>
+                </div>
+
+                <!-- Traffic Lights -->
+                <div class="traffic-light light-north" id="light-north">
+                    <div class="bulb red"></div>
+                    <div class="bulb yellow"></div>
+                    <div class="bulb green"></div>
+                </div>
+                <div class="traffic-light light-south" id="light-south">
+                    <div class="bulb red"></div>
+                    <div class="bulb yellow"></div>
+                    <div class="bulb green"></div>
+                </div>
+                <div class="traffic-light light-east" id="light-east">
+                    <div class="bulb red"></div>
+                    <div class="bulb yellow"></div>
+                    <div class="bulb green"></div>
+                </div>
+                <div class="traffic-light light-west" id="light-west">
+                    <div class="bulb red"></div>
+                    <div class="bulb yellow"></div>
+                    <div class="bulb green"></div>
+                </div>
+
+                <!-- Center intersection -->
+                <div class="intersection-center"></div>
+            </div>
+        </section>
+
+        <!-- Lane Statistics -->
+        <section class="card stats-card" id="stats-section">
+            <div class="card-header">
+                <h2>Lane Statistics</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item" id="stat-north">
+                    <div class="stat-lane-name">
+                        <span class="lane-dot north-dot"></span> North
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar stat-bar-north" id="bar-north" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-count" id="stat-count-north">0</div>
+                    <div class="stat-signal" id="stat-signal-north">●</div>
+                </div>
+                <div class="stat-item" id="stat-south">
+                    <div class="stat-lane-name">
+                        <span class="lane-dot south-dot"></span> South
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar stat-bar-south" id="bar-south" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-count" id="stat-count-south">0</div>
+                    <div class="stat-signal" id="stat-signal-south">●</div>
+                </div>
+                <div class="stat-item" id="stat-east">
+                    <div class="stat-lane-name">
+                        <span class="lane-dot east-dot"></span> East
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar stat-bar-east" id="bar-east" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-count" id="stat-count-east">0</div>
+                    <div class="stat-signal" id="stat-signal-east">●</div>
+                </div>
+                <div class="stat-item" id="stat-west">
+                    <div class="stat-lane-name">
+                        <span class="lane-dot west-dot"></span> West
+                    </div>
+                    <div class="stat-bar-wrapper">
+                        <div class="stat-bar stat-bar-west" id="bar-west" style="width: 0%"></div>
+                    </div>
+                    <div class="stat-count" id="stat-count-west">0</div>
+                    <div class="stat-signal" id="stat-signal-west">●</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency Panel -->
+        <section class="card emergency-card" id="emergency-section">
+            <div class="card-header">
+                <h2>🚑 Emergency Detection</h2>
+                <span class="status-chip status-clear" id="emergency-status-chip">Clear</span>
+            </div>
+            <div class="emergency-content">
+                <div class="emergency-icon" id="emergency-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                        <path d="M32 18v16M32 42v2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="emergency-info">
+                    <p id="emergency-message">No emergency vehicles detected</p>
+                    <p class="emergency-lane-label" id="emergency-lane-label" style="display:none;">
+                        Priority Lane: <strong id="emergency-lane-name">—</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Accident Panel -->
+        <section class="card accident-card" id="accident-section">
+            <div class="card-header">
+                <h2>💥 Accident Detection</h2>
+                <span class="status-chip status-clear" id="accident-status-chip">Clear</span>
+            </div>
+            <div class="accident-content">
+                <div class="accident-icon" id="accident-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="28" stroke="currentColor" stroke-width="3" opacity="0.3"/>
+                        <path d="M22 22l20 20M42 22L22 42" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="accident-info">
+                    <p id="accident-message">No accidents detected</p>
+                    <p class="accident-confidence" id="accident-confidence" style="display:none;">
+                        Confidence: <strong id="accident-confidence-value">0%</strong>
+                    </p>
+                    <button class="btn-clear-accident" id="btn-clear-accident" style="display:none;">
+                        Clear Accident
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signal History -->
+        <section class="card history-card" id="history-section">
+            <div class="card-header">
+                <h2>Signal History</h2>
+                <button class="btn-icon" id="btn-refresh-history" title="Refresh">↻</button>
+            </div>
+            <div class="history-list" id="history-list">
+                <div class="history-empty">Waiting for data...</div>
+            </div>
+        </section>
+
+        <!-- Controls -->
+        <section class="card controls-card" id="controls-section">
+            <div class="card-header">
+                <h2>Controls</h2>
+            </div>
+            <div class="controls-grid">
+                <button class="btn btn-danger" id="btn-force-red" title="Force all signals to red">
+                    🛑 Force All Red
+                </button>
+                <button class="btn btn-warning" id="btn-sim-emergency" title="Simulate emergency vehicle">
+                    🚑 Simulate Emergency
+                </button>
+                <button class="btn btn-error" id="btn-sim-accident" title="Simulate accident">
+                    💥 Simulate Accident
+                </button>
+                <button class="btn btn-success" id="btn-clear-all" title="Clear all alerts">
+                    ✅ Clear All Alerts
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>Smart Traffic AI &bull; Powered by YOLOv8 + ResNet18 &bull; Real-time Traffic Management</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

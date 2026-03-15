@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environments
+venv/
+.env
+.venv
+env/
+ENV/
+
+# PyTorch & AI Models
+*.pt
+*.pth
+*.onnx
+*.weights
+models/emergency_detection/*.pt
+models/accident_detection/*.pt
+models/*.pt
+
+# YOLO Data/Runs
+runs/
+yolov8n.pt
+yolov8s.pt
+
+# Datasets and Video files
+dataset_prep/emergency_dataset/
+dataset_prep/accident_dataset/
+*.mp4
+*.avi
+*.mkv
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db

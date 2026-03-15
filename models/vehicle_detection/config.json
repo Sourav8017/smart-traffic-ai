@@ -1,0 +1,21 @@
+{
+  "model_path": "models/vehicle_detection/vehicle_yolov8n.pt",
+  "vehicle_class_ids": [
+    2,
+    3,
+    5,
+    7,
+    1
+  ],
+  "vehicle_class_names": [
+    "car",
+    "motorcycle",
+    "bus",
+    "truck",
+    "bicycle"
+  ],
+  "confidence_threshold": 0.25,
+  "iou_threshold": 0.45,
+  "input_size": 640,
+  "description": "YOLOv8 nano pretrained on COCO, optimized for vehicle detection"
+}

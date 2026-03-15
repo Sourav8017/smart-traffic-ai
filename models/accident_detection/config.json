@@ -1,0 +1,28 @@
+{
+  "model_path": "models/accident_detection/accident_classifier.pth",
+  "architecture": "resnet18",
+  "classes": [
+    "accident",
+    "non_accident"
+  ],
+  "input_size": 224,
+  "normalize_mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "normalize_std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "confidence_threshold": 0.75,
+  "temporal_smoothing_frames": 5,
+  "metrics": {
+    "best_epoch": 8,
+    "best_val_acc": 93.08565531475749,
+    "best_val_loss": 0.17870831686342437,
+    "train_acc": 91.82998218376177,
+    "train_loss": 0.2252682539202818
+  }
+}
